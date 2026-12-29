@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCP: Secret Facility — First-person SCP horror in development</title>
+  <meta name="description" content="SCP: Secret Facility is a first-person horror game built in Godot. Explore the facility, encounter SCPs and find the exit — as a Class-D, scientist, guard, MTF, Chaos Insurgency, GOC or even an SCP. In development; early builds via this site, full release planned for itch.io and GameJolt.">
+  <meta name="theme-color" content="#06080b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SCP: Secret Facility">
+  <meta property="og:description" content="A first-person SCP horror game built in Godot. Explore the facility, encounter SCPs and find the exit — as anyone from a Class-D to an SCP itself.">
+  <meta property="og:url" content="https://icychippyfishy.github.io/SCP-Secret-Facility/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+
+  <!-- SVG symbol library -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="scp-emblem" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45.5" fill="none" stroke="currentColor" stroke-width="3.5"/>
+        <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+          <g>
+            <path d="M50 6v14"/>
+            <path d="M37 19.5h26L50 39.5Z" fill="currentColor" stroke="none"/>
+          </g>
+          <g transform="rotate(120 50 50)">
+            <path d="M50 6v14"/>
+            <path d="M37 19.5h26L50 39.5Z" fill="currentColor" stroke="none"/>
+          </g>
+          <g transform="rotate(240 50 50)">
+            <path d="M50 6v14"/>
+            <path d="M37 19.5h26L50 39.5Z" fill="currentColor" stroke="none"/>
+          </g>
+        </g>
+        <circle cx="50" cy="50" r="8.5" fill="none" stroke="currentColor" stroke-width="3.5"/>
+      </symbol>
+
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M8 7h9v9"/>
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 5v14m0 0-6-6m6 6 6-6"/>
+      </symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24">
+        <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/>
+        <circle cx="7" cy="7" r="1.4" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24">
+        <path d="M9 3h6"/>
+        <path d="M10 3v6.3a2 2 0 0 1-.3 1L4.5 19.6A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.8-2.9L13.3 10.3a2 2 0 0 1-.3-1V3"/>
+        <path d="M7.5 15.5h9"/>
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-3.6 8-10V5.2L12 2 4 5.2V12c0 6.4 8 10 8 10Z"/>
+        <path d="m9 11.5 2 2 4-4.5"/>
+      </symbol>
+      <symbol id="i-target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7.5"/>
+        <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+        <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="M13 2 4 13.5h6.5L10 22l9-11.5h-6.5L13 2Z"/>
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M3 12h18"/>
+        <path d="M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z"/>
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </symbol>
+      <symbol id="i-chip" viewBox="0 0 24 24">
+        <rect x="6" y="6" width="12" height="12" rx="2"/>
+        <rect x="9.5" y="9.5" width="5" height="5" rx="1"/>
+        <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24">
+        <path d="M2 8.5a15 15 0 0 1 20 0"/>
+        <path d="M5 12.2a10 10 0 0 1 14 0"/>
+        <path d="M8.5 15.8a5 5 0 0 1 7 0"/>
+        <circle cx="12" cy="19.4" r="1.2" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="m12 2 9 5-9 5-9-5 9-5Z"/>
+        <path d="m3 12 9 5 9-5"/>
+        <path d="m3 17 9 5 9-5"/>
+      </symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24">
+        <path d="M5 3h14v18l-7-4.5L5 21V3Z"/>
+      </symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24">
+        <path d="M5 21V4"/>
+        <path d="M5 4h12l-2.5 4L17 12H5"/>
+      </symbol>
+      <symbol id="i-enter" viewBox="0 0 24 24">
+        <path d="M14 3h5v18h-5"/>
+        <path d="M3 12h12m0 0-4-4m4 4-4 4"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#overview">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="SCP: Secret Facility — home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#scp-emblem"/></svg>
+        <span class="brand-name">SCP: <b>Secret Facility</b></span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#roles">Roles</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#development">Development</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm" href="https://www.planetminecraft.com/project/scp-secret-facility/" target="_blank" rel="noopener noreferrer">
+          Minecraft version
+          <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span class="bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <nav class="mobile-menu-inner" aria-label="Mobile">
+        <a href="#overview">Overview</a>
+        <a href="#roles">Roles</a>
+        <a href="#features">Features</a>
+        <a href="#development">Development</a>
+        <a href="#minecraft">Minecraft modpack</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-ghost btn-sm" href="https://www.planetminecraft.com/project/scp-secret-facility/" target="_blank" rel="noopener noreferrer">
+          Play the Minecraft version
+          <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              In development · Godot engine
+            </span>
+            <h1 class="hero-title" id="hero-title">
+              <span class="title-line"><span class="accent">SCP:</span> Secret</span>
+              <span class="title-line title-line-fade">Facility</span>
+            </h1>
+            <p class="hero-lead">
+              A first-person horror game in the spirit of <em>SCP: Containment Breach</em>.
+              Explore a facility in chaos, encounter the SCPs held inside, and find the exit — as anyone
+              from a Class-D prisoner to an SCP itself.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#overview">
+                Explore the game
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="https://www.planetminecraft.com/project/scp-secret-facility/" target="_blank" rel="noopener noreferrer">
+                Minecraft modpack
+                <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+              </a>
+            </div>
+            <p class="hero-note">
+              <span class="note-dot" aria-hidden="true"></span>
+              Early Godot builds will be shared on this site. Full release planned for itch.io &amp; GameJolt.
+            </p>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="console">
+              <div class="console-card">
+                <div class="console-top">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <span class="console-title">Site-XX · Containment monitor</span>
+                  <span class="console-live"><i></i> Live</span>
+                </div>
+                <div class="console-body">
+                  <div class="emblem-wrap">
+                    <svg class="emblem-rings" viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="49" fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="1.1 3.4"/>
+                    </svg>
+                    <svg class="emblem-rings emblem-rings--reverse" viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="41" fill="none" stroke="currentColor" stroke-width=".4" stroke-dasharray="6 3"/>
+                    </svg>
+                    <svg class="emblem-mark"><use href="#scp-emblem"/></svg>
+                  </div>
+                </div>
+                <div class="console-rows">
+                  <div class="console-row">
+                    <span class="k">Status</span>
+                    <span class="v v-accent">In development</span>
+                  </div>
+                  <div class="console-row">
+                    <span class="k">Engine</span>
+                    <span class="v">Godot</span>
+                  </div>
+                  <div class="console-row">
+                    <span class="k">Multiplayer</span>
+                    <span class="v">Planned — not available yet</span>
+                  </div>
+                  <div class="console-row">
+                    <span class="k">Save files</span>
+                    <span class="v">3</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chip chip-a">
+                <span class="k">Save 01</span>
+                <b>Class-D</b>
+              </div>
+              <div class="chip chip-b">
+                <span class="k">Save 02</span>
+                <b>Mobile Task Force</b>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stats" data-reveal style="--delay: 350ms">
+          <div class="stat">
+            <span class="stat-num">07</span>
+            <span class="stat-label">Playable roles</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">03</span>
+            <span class="stat-label">Save files</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">Godot</span>
+            <span class="stat-label">Engine</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">TBD</span>
+            <span class="stat-label">Multiplayer</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OVERVIEW ============ -->
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="overview-grid">
+          <div class="overview-copy" data-reveal>
+            <span class="eyebrow">01 — Overview</span>
+            <h2 class="section-title" id="overview-title">A familiar descent,<br>rewritten.</h2>
+            <p>
+              <strong>SCP: Secret Facility</strong> is a first-person horror game built in the open-source
+              <strong>Godot engine</strong>. It follows in the footsteps of <em>SCP: Containment Breach</em>:
+              explore a facility in disarray, encounter the SCPs held inside, and find the exit to make it out.
+            </p>
+            <p>
+              It isn't a straight remake, though. The story has been reworked, and so has the question of who
+              you are. Instead of one doomed Class-D, you can start a run as a Class-D, a scientist, a guard,
+              a Mobile Task Force operative, Chaos Insurgency, the GOC — or even as an SCP.
+            </p>
+            <p>
+              The game is currently in development, with no estimated release date yet. Until the full release,
+              builds will be shared through this website. Once the game is finished, it will be available on
+              itch.io and GameJolt.
+            </p>
+          </div>
+
+          <aside class="briefing" data-reveal style="--delay: 120ms" aria-label="Project briefing">
+            <div class="briefing-head">
+              <span class="mono-label">Project briefing</span>
+              <span class="pill pill-live"><i aria-hidden="true"></i> In development</span>
+            </div>
+            <dl class="briefing-list">
+              <div><dt>Genre</dt><dd>First-person horror</dd></div>
+              <div><dt>Engine</dt><dd>Godot</dd></div>
+              <div><dt>Inspired by</dt><dd>SCP: Containment Breach</dd></div>
+              <div><dt>Playable roles</dt><dd>7 — including SCPs</dd></div>
+              <div><dt>Save files</dt><dd>3</dd></div>
+              <div><dt>Multiplayer</dt><dd>Planned — not available yet</dd></div>
+              <div><dt>Visual style</dt><dd>Still taking shape</dd></div>
+              <div><dt>Full release</dt><dd>itch.io &amp; GameJolt — no ETA yet</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ROLES ============ -->
+    <section class="section" id="roles" aria-labelledby="roles-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">02 — Playable roles</span>
+          <h2 class="section-title" id="roles-title">Seven ways into the breach.</h2>
+          <p class="section-lead">
+            Every role starts its own run from its own point of view. Pick a side, see the facility from a new
+            angle, and find your way out — or don't.
+          </p>
+        </div>
+
+        <div class="roles-grid">
+          <article class="role-card" data-reveal style="--delay: 0ms">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span>
+            <span class="role-tag">Prisoner</span>
+            <h3>Class-D Personnel</h3>
+            <p>The Foundation's disposable workforce. When everything goes wrong, survival is the only ticket out.</p>
+          </article>
+
+          <article class="role-card" data-reveal style="--delay: 70ms">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span>
+            <span class="role-tag">Staff</span>
+            <h3>Scientist</h3>
+            <p>You know the facility better than almost anyone. Now you'll find out how little that helps.</p>
+          </article>
+
+          <article class="role-card" data-reveal style="--delay: 140ms">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <span class="role-tag">Security</span>
+            <h3>Security Guard</h3>
+            <p>Trained for breaches, not for the things that cause them. Hold the line — or find a way out.</p>
+          </article>
+
+          <article class="role-card" data-reveal style="--delay: 0ms">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+            <span class="role-tag">Response unit</span>
+            <h3>Mobile Task Force</h3>
+            <p>The cavalry, sent in when everyone else has already failed. Re-contain the site — or contain the damage.</p>
+          </article>
+
+          <article class="role-card" data-reveal style="--delay: 70ms">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+            <span class="role-tag">Insurgency</span>
+            <h3>Chaos Insurgency</h3>
+            <p>An outside force with its own agenda. Turn the Foundation's chaos into an opportunity.</p>
+          </article>
+
+          <article class="role-card" data-reveal style="--delay: 140ms">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+            <span class="role-tag">Coalition</span>
+            <h3>Global Occult Coalition</h3>
+            <p>A different organization with different orders, stepping into a site that no longer answers to anyone.</p>
+          </article>
+
+          <article class="role-card role-card--anomaly" data-reveal style="--delay: 0ms">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#scp-emblem"/></svg></span>
+            <span class="role-tag">Anomaly</span>
+            <h3>SCP</h3>
+            <p>For once, the anomaly is you. Start from the other side of containment and see how far you can get.</p>
+          </article>
+
+          <article class="role-card role-card--note" data-reveal style="--delay: 70ms">
+            <div class="note-copy">
+              <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+              <span class="role-tag">Save system</span>
+              <h3>Three save files. Every perspective.</h3>
+              <p>Each of your three save files can be used to start as many different roles and teams as you like — so you can try them all.</p>
+            </div>
+            <div class="save-slots" aria-hidden="true">
+              <div class="save-slot"><span class="slot-label">Save 01</span><span class="slot-val">Any role or team</span></div>
+              <div class="save-slot"><span class="slot-label">Save 02</span><span class="slot-val">Any role or team</span></div>
+              <div class="save-slot"><span class="slot-label">Save 03</span><span class="slot-val">Any role or team</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">03 — Gameplay &amp; features</span>
+          <h2 class="section-title" id="features-title">Inside the facility.</h2>
+          <p class="section-lead">
+            A classic containment-breach structure, rebuilt in Godot and reworked with new perspectives.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card feature-card--wide" data-reveal>
+            <div class="feature-head">
+              <span class="feature-tag">Core loop</span>
+              <h3>Explore. Encounter. Escape.</h3>
+            </div>
+            <ol class="steps">
+              <li class="step">
+                <span class="step-num">01</span>
+                <h4>Explore the facility</h4>
+                <p>Step into a facility in chaos and make your way through it — from whichever side you start on.</p>
+              </li>
+              <li class="step">
+                <span class="step-num">02</span>
+                <h4>Encounter the SCPs</h4>
+                <p>Come face to face with the anomalies held inside — each with its own presence and its own way of changing a run.</p>
+              </li>
+              <li class="step">
+                <span class="step-num">03</span>
+                <h4>Find the exit</h4>
+                <p>Reach the exit to complete the game. The route there — and the story around it — changes with who you are.</p>
+              </li>
+            </ol>
+          </article>
+
+          <article class="feature-card" data-reveal style="--delay: 90ms">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg></span>
+            <span class="feature-tag">Engine</span>
+            <h3>Built on Godot</h3>
+            <p>The game is being developed in the open-source Godot engine, with its look and feel still taking shape as development goes on.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span>
+            <span class="feature-tag">Perspective</span>
+            <h3>First-person horror</h3>
+            <p>An up-close view of a facility where containment has failed and the things inside are no longer where they belong.</p>
+          </article>
+
+          <article class="feature-card" data-reveal style="--delay: 90ms">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+            <span class="feature-tag">Creative Commons</span>
+            <h3>Community-licensed assets</h3>
+            <p>Built with assets from <em>SCP: Containment Breach</em> and <em>SCP: Secret Laboratory</em>, used under their Creative Commons licenses. All credit belongs to the original creators.</p>
+          </article>
+
+          <article class="feature-card feature-card--planned" data-reveal style="--delay: 180ms">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+            <span class="feature-tag">Planned</span>
+            <h3>Multiplayer, later on</h3>
+            <p>Multiplayer isn't available yet. It's planned for a future date — more on that when the time comes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEVELOPMENT ============ -->
+    <section class="section" id="development" aria-labelledby="development-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">04 — Development</span>
+          <h2 class="section-title" id="development-title">Where the project stands.</h2>
+          <p class="section-lead">
+            SCP: Secret Facility is in development, and there's no estimated release date yet. Here's what that
+            means for now — and what comes next.
+          </p>
+        </div>
+
+        <div class="dev-grid">
+          <ol class="timeline" data-reveal>
+            <li class="timeline-item current">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-meta">
+                <span class="pill pill-live"><i aria-hidden="true"></i> In progress</span>
+                <span class="timeline-when">Now</span>
+              </div>
+              <h3>Core game in development</h3>
+              <p>The Godot build is actively being worked on, with no ETA yet. While the game is unfinished, early builds will be shared right here on this website.</p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-meta">
+                <span class="pill pill-plan"><i aria-hidden="true"></i> Planned</span>
+                <span class="timeline-when">Future date</span>
+              </div>
+              <h3>Multiplayer</h3>
+              <p>Multiplayer isn't available yet. It will arrive on a future date — there's no date to share for it yet.</p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-meta">
+                <span class="pill pill-plan"><i aria-hidden="true"></i> Planned</span>
+                <span class="timeline-when">When the game is done</span>
+              </div>
+              <h3>Full release on itch.io &amp; GameJolt</h3>
+              <p>Once the full game is finished, it will be released on itch.io and GameJolt. Until then, this website is the place to get the Godot version.</p>
+            </li>
+          </ol>
+
+          <aside class="dev-card" data-reveal style="--delay: 120ms" aria-label="Follow development">
+            <svg class="emblem-watermark" aria-hidden="true"><use href="#scp-emblem"/></svg>
+            <span class="eyebrow">Follow along</span>
+            <h3>Watch it come together.</h3>
+            <p>The website and project updates live on GitHub. Star or watch the repository to follow development as it happens.</p>
+            <div class="dev-actions">
+              <a class="btn btn-primary" href="https://github.com/IcyChippyFishy/SCP-Secret-Facility" target="_blank" rel="noopener noreferrer">
+                View on GitHub
+                <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="#minecraft">
+                Minecraft modpack
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MINECRAFT ============ -->
+    <section class="section section--tight" id="minecraft" aria-labelledby="minecraft-title">
+      <div class="wrap">
+        <div class="mc-card" data-reveal>
+          <div class="mc-copy">
+            <span class="eyebrow">Before Godot</span>
+            <h2 id="minecraft-title">The original is playable today — as a Minecraft modpack.</h2>
+            <p>
+              SCP: Secret Facility first existed as a Minecraft modpack, and it's still available. If you'd like
+              to play SCP: Secret Facility right now while the Godot game is in development, you can find the
+              modpack on Planet Minecraft.
+            </p>
+          </div>
+          <div class="mc-actions">
+            <a class="btn btn-primary" href="https://www.planetminecraft.com/project/scp-secret-facility/" target="_blank" rel="noopener noreferrer">
+              Play on Planet Minecraft
+              <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+            </a>
+            <span class="mc-note">planetminecraft.com</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">05 — FAQ</span>
+          <h2 class="section-title" id="faq-title">Questions, answered.</h2>
+        </div>
+
+        <div class="faq" data-reveal>
+          <details class="faq-item" open>
+            <summary>
+              <span>Is multiplayer available?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Not yet. Multiplayer is planned for a future date — it isn't part of the game right now, and there's no release date for it yet.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>When will SCP: Secret Facility release?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>There's no estimated date yet. The game is still in development; once it's finished, it will be released on itch.io and GameJolt.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Where can I play it right now?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>While the game is in development, builds will be made available through this website — until the full release, this site is the place to get the Godot version. In the meantime, the original Minecraft modpack is <a class="text-link" href="https://www.planetminecraft.com/project/scp-secret-facility/" target="_blank" rel="noopener noreferrer">playable today on Planet Minecraft</a>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>What engine is the game built on?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Godot — the free, open-source game engine.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Are the assets from SCP: Containment Breach and SCP: Secret Laboratory allowed?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Yes. The game uses assets from <em>SCP: Containment Breach</em> and <em>SCP: Secret Laboratory</em> under their Creative Commons licenses, without violating their terms. All credit for those assets goes to their original creators.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Which roles can I play as?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Class-D Personnel, Scientist, Security Guard, Mobile Task Force, Chaos Insurgency, the Global Occult Coalition — and even SCPs.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How do the save files work?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>There are three save files in total. Each one can be used to start as many different roles and teams as you like, so you can experience every perspective.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="SCP: Secret Facility — back to top">
+            <svg class="brand-mark" aria-hidden="true"><use href="#scp-emblem"/></svg>
+            <span class="brand-name">SCP: <b>Secret Facility</b></span>
+          </a>
+          <p>A first-person horror game in development with Godot — explore the facility, encounter the SCPs, and find the exit.</p>
+        </div>
+
+        <nav class="footer-col" aria-label="Explore">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#roles">Roles</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#development">Development</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Project links">
+          <h4>Project</h4>
+          <ul>
+            <li>
+              <a href="https://github.com/IcyChippyFishy/SCP-Secret-Facility" target="_blank" rel="noopener noreferrer">
+                GitHub repository <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.planetminecraft.com/project/scp-secret-facility/" target="_blank" rel="noopener noreferrer">
+                Minecraft modpack <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+              </a>
+            </li>
+            <li><span class="soon">itch.io <em>soon</em></span></li>
+            <li><span class="soon">GameJolt <em>soon</em></span></li>
+          </ul>
+        </nav>
+      </div>
+
+      <p class="footer-disclaimer">
+        SCP: Secret Facility is a fan-made project. It is not affiliated with or endorsed by the SCP Foundation wiki,
+        Undertow Games, Northwood Studios, or Mojang Studios. Assets from SCP: Containment Breach and
+        SCP: Secret Laboratory are used under their respective Creative Commons licenses and remain the work of
+        their original creators.
+      </p>
+
+      <div class="footer-base">
+        <span>© <span id="year">2026</span> SCP: Secret Facility</span>
+        <a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
