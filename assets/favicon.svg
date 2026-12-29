@@ -1,15 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="24" fill="#0a0e14"/>
-  <g transform="translate(9 9) scale(0.82)" fill="none" stroke="currentColor" stroke-linecap="round">
-    <circle cx="50" cy="50" r="45.5" stroke="#f4f7fa" stroke-width="4.5"/>
-    <g stroke="#f4f7fa" stroke-width="6.5">
-      <path d="M50 6v14"/>
-      <path d="M37 19.5h26L50 39.5Z" fill="#f4f7fa" stroke="none"/>
-      <path d="M50 6v14" transform="rotate(120 50 50)"/>
-      <path d="M37 19.5h26L50 39.5Z" fill="#f4f7fa" stroke="none" transform="rotate(120 50 50)"/>
-      <path d="M50 6v14" transform="rotate(240 50 50)"/>
-      <path d="M37 19.5h26L50 39.5Z" fill="#f4f7fa" stroke="none" transform="rotate(240 50 50)"/>
+  <rect width="100" height="100" rx="22" fill="#06080b"/>
+  <g transform="translate(6 11.95) scale(0.10233)">
+    <path fill="#FFFFFF" d="M860 372 645 0H215L0 372l215 372h430Z"/>
+    <path fill="#00071F" d="M812 372 621 41.18H239L48 372l191 330.82h382Z"/>
+    <path fill="none" stroke="#E1A704" stroke-width="25" d="M660 372 545 172H315L200 372l115 200h230Z"/>
+    <g fill="#FFFFFF">
+      <path d="M400 131h60l-30 119.5Z"/>
+      <path d="M400 131h60l-30 119.5Z" transform="rotate(120 430 372)"/>
+      <path d="M400 131h60l-30 119.5Z" transform="rotate(240 430 372)"/>
     </g>
-    <circle cx="50" cy="50" r="9" stroke="#ff6a3d" stroke-width="5"/>
   </g>
 </svg>

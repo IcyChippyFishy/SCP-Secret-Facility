@@ -1,4 +1,4 @@
-/* SCP: Secret Facility — landing page interactions (no dependencies) */
+/* SCP: Secret Facility landing page interactions (no dependencies) */
 (() => {
   'use strict';
 
